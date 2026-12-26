@@ -1,0 +1,49 @@
+TikNova licence
+
+Copyright (C) 2026 gamernova.net (Crypto90)
+
+TikNova is licensed under the PolyForm Noncommercial License 1.0.0,
+<https://polyformproject.org/licenses/noncommercial/1.0.0>,
+together with the additional permission below.
+
+Required Notice: Copyright (C) 2026 gamernova.net (Crypto90)
+Required Notice: Based on TikNova by gamernova.net (https://github.com/Crypto90/TikNova)
+
+
+Additional permission for creators
+
+In addition to what the PolyForm Noncommercial License 1.0.0 allows, you may use
+TikNova, changed or not, to make your own live streams and videos, and to help
+other people with theirs, also when you or they earn money with these streams
+and videos, for example through gifts, subscriptions, advertising or sponsors.
+
+This permission is about making streams and videos. It does not allow anyone to
+sell or rent out TikNova, its code, its overlays, its games or any part of them,
+to put them into something that is sold, or to take money for access to them.
+
+
+Levels that are sold
+
+Most levels of the game VacuumAdventure are not part of TikNova. They are not in
+its source code or its downloads, and neither the licence above nor the permission
+for creators covers them. Whoever has bought them on the project's Ko-fi page, or
+is a member there, receives them from the project's server and may play them on
+their own computers and show them in their own live streams and videos, also when
+they earn money with these. Bought levels may be used without a time limit, those
+of a membership for as long as it runs. They may not be passed on, published, sold
+or taken apart to use their content elsewhere.
+
+
+Earlier versions
+
+Versions of TikNova up to and including 2.2.6 were published under the GNU
+Affero General Public License, version 3, and stay available under it. Its text
+is in licences/AGPL-3.0.txt.
+
+
+Components by others
+
+TikNova contains components by others. They stay under their own licences, which
+are listed in NOTICE.md. Nothing in this file limits what those licences allow
+you to do with these components, including changing them and finding out how they
+work in order to do so.

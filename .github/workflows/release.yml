@@ -1,0 +1,54 @@
+# The workflow of the repository Crypto90/VacuumAdventure, where the game is published. It lies there as .github/workflows/release.yml;
+# this copy is kept beside what it calls. A release is made like this:
+#
+#   1. In Crypto90/TikNova: the version in tiknova/program.py, and what is new in desktop/repository/notes/<tag>.md. The game shows it in
+#      Settings > Updates. Push it.
+#   2. python scripts/game_repository.py <checkout of Crypto90/VacuumAdventure> puts everything there that lies in it: the page, the notes, the
+#      pictures, and this workflow with that commit in both places below. Commit and push it.
+#   3. Push a tag like v1.0.0. Only if every package on every system has been installed and has updated itself, it is published. If GitHub
+#      had no Mac free, "Re-run failed jobs" goes on from there.
+#
+# Two secrets of that repository sign the package for Android: ANDROID_KEY (the file of the key in base64) and ANDROID_KEY_PASS. The owner puts
+# them there with scripts/android_key_to_github.py. A phone takes an update only if it was signed with the key of the version before, so the key
+# must never be lost (mobile/android/signed-by.txt says which one it is).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  packages:
+    uses: Crypto90/TikNova/.github/workflows/vacuumadventure.yml@e4c0275407831114b034f41667e98e844f53735d
+    with:
+      source: "e4c0275407831114b034f41667e98e844f53735d"
+      version: ${{ github.ref_name }}
+    secrets:
+      android-key: ${{ secrets.ANDROID_KEY }}
+      android-key-pass: ${{ secrets.ANDROID_KEY_PASS }}
+
+  release:
+    needs: packages
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: VacuumAdventure-*
+          path: downloads
+          merge-multiple: true
+      - name: Release notes
+        shell: bash
+        run: cat "notes/$GITHUB_REF_NAME.md" <(echo) first-start.md > notes.md
+      - uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+        with:
+          files: downloads/*
+          body_path: notes.md
+          fail_on_unmatched_files: true
