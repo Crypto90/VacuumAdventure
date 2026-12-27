@@ -22,9 +22,9 @@ permissions:
 
 jobs:
   packages:
-    uses: Crypto90/TikNova/.github/workflows/vacuumadventure.yml@253921ac8696249c5848a531503560224c86ec79
+    uses: Crypto90/TikNova/.github/workflows/vacuumadventure.yml@89cec037f53a27923ef735e2bd1a485b7b7c4cb6
     with:
-      source: "253921ac8696249c5848a531503560224c86ec79"
+      source: "89cec037f53a27923ef735e2bd1a485b7b7c4cb6"
       version: ${{ github.ref_name }}
     secrets:
       android-key: ${{ secrets.ANDROID_KEY }}
